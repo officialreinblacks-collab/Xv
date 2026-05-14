@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Reinblacks Creativz — Premium Creative Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+  <style>
+    /* =====================================================
+       GLOBAL VARIABLES & RESET
+    ===================================================== */
+    :root {
+      --rc-black:      #000000;
+      --rc-dark:       #0a0a0a;
+      --rc-card:       #141414;
+      --rc-red:        #E50914;
+      --rc-red-glow:   rgba(229, 9, 20, 0.45);
+      --rc-white:      #FFFFFF;
+      --rc-muted:      rgba(255,255,255,0.55);
+      --rc-glass:      rgba(14,14,14,0.85);
+      --rc-border:     rgba(255,255,255,0.08);
+      --rc-font-main:  'Montserrat', sans-serif;
+      --rc-font-hero:  'Bebas Neue', sans-serif;
+      --rc-ease:       cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--rc-black);
+      color: var(--rc-white);
+      font-family: var(--rc-font-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: var(--rc-font-main); }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--rc-red); color: #fff; }
+
+    /* =====================================================
+       SPLASH / LOADING SCREEN
+    ===================================================== */
+    #rc-splash {
+      position: fixed;
+      inset: 0;
+      background: var(--rc-black);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #rc-splash.rc-splash--out {
+      animation: splashOut 0.6s var(--rc-ease) forwards;
+    }
+    @keyframes splashOut {
+      to { opacity: 0; transform: scale(1.04); pointer-events: none; }
+    }
+
+    .rc-splash__particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .rc-splash__particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(229,9,20,0.25);
+      animation: particleRise linear infinite;
+    }
+    @keyframes particleRise {
+      0%   { transform: translateY(110vh); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .rc-splash__logo {
+      display: flex;
+      gap: 6px;
+      animation: logoPulse 0.7s ease-in-out infinite alternate;
+      position: relative;
+      z-index: 2;
+    }
+    @keyframes logoPulse {
+      from { transform: scale(0.97); opacity: 0.85; }
+      to   { transform: scale(1.03); opacity: 1; }
+    }
+    .rc-splash__r {
+      font-family: var(--rc-font-hero);
+      font-size: clamp(72px, 12vw, 110px);
+      color: var(--rc-red);
+      text-shadow: 0 0 50px rgba(229,9,20,0.9), 0 0 100px rgba(229,9,20,0.4);
+      line-height: 1;
+    }
+    .rc-splash__c {
+      font-family: var(--rc-font-hero);
+      font-size: clamp(72px, 12vw, 110px);
+      color: var(--rc-white);
+      text-shadow: 0 0 30px rgba(255,255,255,0.3);
+      line-height: 1;
+    }
+    .rc-splash__label {
+      margin-top: 14px;
+      font-size: 11px;
+      letter-spacing: 6px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2;
+    }
+
+    .rc-splash__bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: var(--rc-red);
+      box-shadow: 0 0 16px var(--rc-red), 0 0 40px rgba(229,9,20,0.5);
+      animation: barFill 0.8s ease-out forwards;
+    }
+    @keyframes barFill {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+
+  
+    /* =====================================================
+       MAIN NAVIGATION
+    ===================================================== */
+    #rc-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9000;
+      padding: 14px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, backdrop-filter 0.4s;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, transparent 100%);
+    }
+    #rc-nav.rc-nav--scrolled {
+      background: rgba(0,0,0,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rc-border);
+    }
+
+    /* Nav Logo */
+    .rc-nav__logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .rc-nav__logo-mark {
+      font-family: var(--rc-font-hero);
+      font-size: 30px;
+      line-height: 1;
+    }
+    .rc-nav__logo-mark .r { color: var(--rc-red); }
+    .rc-nav__logo-mark .c { color: var(--rc-white); }
+    .rc-nav__logo-sub {
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 1px;
+    }
+
+    /* Nav Search */
+    .rc-nav__center { flex: 1; display: flex; justify-content: center; }
+    .rc-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rc-search__btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.8);
+      cursor: pointer;
+      font-size: 18px;
+      padding: 6px;
+      transition: color 0.2s;
+      line-height: 1;
+    }
+    .rc-search__btn:hover { color: var(--rc-white); }
+    #rc-search-input {
+      width: 0;
+      opacity: 0;
+      border: none;
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      background: transparent;
+      color: var(--rc-white);
+      font-size: 13px;
+      font-family: var(--rc-font-main);
+      padding: 5px 10px;
+      outline: none;
+      transition: width 0.4s var(--rc-ease), opacity 0.3s;
+    }
+    #rc-search-input.open { width: 260px; opacity: 1; }
+    #rc-search-input::placeholder { color: rgba(255,255,255,0.35); }
+
+    .rc-search__dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      right: 0;
+      background: rgba(18,18,18,0.98);
+      border: 1px solid var(--rc-border);
+      border-radius: 6px;
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 200;
+      backdrop-filter: blur(16px);
+    }
+    .rc-search__dropdown.open { display: block; }
+    .rc-search__result {
+      padding: 11px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--rc-border);
+      transition: background 0.15s;
+      color: rgba(255,255,255,0.75);
+    }
+    .rc-search__result:last-child { border-bottom: none; }
+    .rc-search__result:hover { background: rgba(229,9,20,0.18); color: #fff; }
+    .rc-search__result em { color: var(--rc-red); font-style: normal; font-weight: 600; }
+
+    /* Nav Right */
+    .rc-nav__right { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
+    .rc-nav__icon {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.8);
+      cursor: pointer;
+      font-size: 19px;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .rc-nav__icon:hover { color: var(--rc-white); }
+
+    /* =====================================================
+       CATEGORY BAR
+    ===================================================== */
+    #rc-catbar {
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      z-index: 8900;
+      padding: 8px 48px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent);
+      -webkit-overflow-scrolling: touch;
+    }
+    #rc-catbar::-webkit-scrollbar { display: none; }
+    .rc-cat {
+      flex-shrink: 0;
+      padding: 6px 18px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      color: rgba(255,255,255,0.75);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: all 0.25s;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+    }
+    .rc-cat:hover {
+      color: #fff;
+      border-color: var(--rc-red);
+      box-shadow: 0 0 14px rgba(229,9,20,0.35);
+      background: rgba(229,9,20,0.12);
+    }
+  
+  
+    /* =====================================================
+       HERO SECTION
+    ===================================================== */
+    #rc-hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 90px;
+    }
+    .rc-hero__video-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .rc-hero__video-wrap iframe {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 177.78vh;
+      height: 56.25vw;
+      min-width: 100%;
+      min-height: 100%;
+      transform: translate(-50%, -50%) scale(1.12);
+      pointer-events: none;
+      border: none;
+    }
+    .rc-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.97) 0%,
+        rgba(0,0,0,0.55) 40%,
+        rgba(0,0,0,0.15) 100%
+      );
+      z-index: 1;
+    }
+    .rc-hero__content {
+      position: relative;
+      z-index: 2;
+      padding: 0 64px;
+      animation: heroReveal 1.4s var(--rc-ease) both;
+      animation-delay: 0.3s;
+    }
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .rc-hero__badge {
+      display: inline-block;
+      background: var(--rc-red);
+      color: #fff;
+      font-size: 9px;
+      letter-spacing: 4px;
+      padding: 4px 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .rc-hero__h1 {
+      font-family: var(--rc-font-hero);
+      font-size: clamp(38px, 6.5vw, 80px);
+      line-height: 1.02;
+      color: var(--rc-white);
+      letter-spacing: 1px;
+    }
+    .rc-hero__h2 {
+      font-family: var(--rc-font-hero);
+      font-size: clamp(20px, 3.2vw, 40px);
+      color: rgba(255,255,255,0.65);
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    /* =====================================================
+       SECTION COMMON STYLES
+    ===================================================== */
+    .rc-section {
+      padding: 64px 0 28px;
+      opacity: 0;
+      transform: translateY(48px);
+      transition: opacity 0.8s var(--rc-ease), transform 0.8s var(--rc-ease);
+    }
+    .rc-section.rc-visible { opacity: 1; transform: translateY(0); }
+
+    .rc-section__head {
+      padding: 0 64px;
+      margin-bottom: 22px;
+    }
+    .rc-section__title {
+      font-family: var(--rc-font-hero);
+      font-size: 26px;
+      letter-spacing: 1.5px;
+      color: var(--rc-white);
+    }
+    .rc-section__copy {
+      font-size: 12.5px;
+      color: var(--rc-muted);
+      margin-top: 8px;
+      max-width: 720px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    /* =====================================================
+       VIDEO SLIDER (Sections 1 & 2)
+    ===================================================== */
+    .rc-slider-wrap { position: relative; }
+    .rc-slider {
+      display: flex;
+      gap: 14px;
+      padding: 12px 64px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .rc-slider::-webkit-scrollbar { display: none; }
+
+    .rc-vcard {
+      flex: 0 0 310px;
+      height: 175px;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      scroll-snap-align: start;
+      transition: transform 0.35s var(--rc-ease), box-shadow 0.35s;
+    }
+    .rc-vcard:hover {
+      transform: scale(1.1);
+      z-index: 10;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+    }
+    .rc-vcard img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rc-vcard__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .rc-vcard:hover .rc-vcard__overlay { opacity: 1; }
+    .rc-vcard__play {
+      width: 50px; height: 50px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      transform: scale(0.85);
+      transition: transform 0.2s;
+    }
+    .rc-vcard:hover .rc-vcard__play { transform: scale(1); }
+
+    .rc-arrow {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      background: rgba(0,0,0,0.72);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      width: 42px; height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      font-size: 18px;
+      transition: background 0.2s;
+      user-select: none;
+    }
+    .rc-arrow:hover { background: var(--rc-red); border-color: var(--rc-red); }
+    .rc-arrow--left  { left: 0;  border-radius: 0 4px 4px 0; }
+    .rc-arrow--right { right: 0; border-radius: 4px 0 0 4px; }
+
+    /* =====================================================
+       VIDEO PLAYER MODAL (fullscreen)
+    ===================================================== */
+    #rc-player-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 99990;
+    }
+    #rc-player-modal.open { display: block; }
+    .rc-player__bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+      z-index: 2;
+    }
+    .rc-player__title {
+      font-family: var(--rc-font-hero);
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+    .rc-player__close {
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .rc-player__close:hover { background: var(--rc-red); }
+    #rc-player-frame {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+    }
+  
+      /* =====================================================
+       AI PHOTOS & CLONING — Poster Cards
+    ===================================================== */
+    .rc-poster-row {
+      display: flex;
+      gap: 20px;
+      padding: 0 64px;
+    }
+    .rc-poster {
+      flex: 1;
+      height: 310px;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.35s var(--rc-ease);
+    }
+    .rc-poster:hover { transform: scale(1.025); }
+    .rc-poster img { width: 100%; height: 100%; object-fit: cover; }
+    .rc-poster__mask {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.18) 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 26px;
+    }
+    .rc-poster__name {
+      font-family: var(--rc-font-hero);
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+    .rc-poster__cta {
+      margin-top: 10px;
+      padding: 9px 22px;
+      background: rgba(229,9,20,0.88);
+      border: none;
+      color: #fff;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      width: fit-content;
+      transition: background 0.2s;
+    }
+    .rc-poster__cta:hover { background: #ff1c2a; }
+
+    /* =====================================================
+       GALLERY MODAL
+    ===================================================== */
+    #rc-gallery-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.96);
+      z-index: 99980;
+      flex-direction: column;
+    }
+    #rc-gallery-modal.open { display: flex; }
+    .rc-gallery__bar {
+      padding: 20px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rc-border);
+      flex-shrink: 0;
+    }
+    .rc-gallery__title {
+      font-family: var(--rc-font-hero);
+      font-size: 22px;
+      letter-spacing: 1.5px;
+    }
+    .rc-gallery__back {
+      padding: 8px 22px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 11.5px;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+    .rc-gallery__back:hover { background: var(--rc-red); border-color: var(--rc-red); }
+    .rc-gallery__grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 44px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .rc-gallery__item {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.3s var(--rc-ease);
+    }
+    .rc-gallery__item:hover { transform: scale(1.05); }
+    .rc-gallery__item img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* =====================================================
+       FULLSCREEN IMAGE VIEWER
+    ===================================================== */
+    #rc-img-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.98);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+    }
+    #rc-img-modal.open { display: flex; }
+    #rc-img-modal img {
+      max-width: 96vw;
+      max-height: 96vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.8);
+    }
+    .rc-img-modal__close {
+      position: absolute;
+      top: 18px; right: 18px;
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .rc-img-modal__close:hover { background: var(--rc-red); }
+
+    /* =====================================================
+       GRAPHICS DESIGN (Section 4)
+    ===================================================== */
+    .rc-subcats {
+      display: flex;
+      gap: 10px;
+      padding: 0 64px;
+      margin-bottom: 22px;
+    }
+    .rc-subcat {
+      padding: 8px 24px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.65);
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.22s;
+    }
+    .rc-subcat.active,
+    .rc-subcat:hover {
+      background: var(--rc-red);
+      border-color: var(--rc-red);
+      color: #fff;
+    }
+    .rc-gfx-grid {
+      padding: 0 64px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .rc-gfx-item {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.32s var(--rc-ease), box-shadow 0.32s;
+    }
+    .rc-gfx-item:hover {
+      transform: scale(1.06);
+      box-shadow: 0 12px 36px rgba(229,9,20,0.28);
+    }
+    .rc-gfx-item img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* =====================================================
+       BEATS SECTION
+    ===================================================== */
+    #rc-beats {
+      padding: 84px 64px;
+      background: linear-gradient(135deg, rgba(229,9,20,0.06) 0%, transparent 55%);
+      border-top: 1px solid var(--rc-border);
+    }
+    .rc-beats__inner { max-width: 820px; }
+    .rc-beats__title {
+      font-family: var(--rc-font-hero);
+      font-size: clamp(42px, 6vw, 64px);
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+      line-height: 1;
+    }
+    .rc-beats__copy {
+      font-size: 13px;
+      color: var(--rc-muted);
+      line-height: 1.9;
+      margin-bottom: 38px;
+      font-weight: 300;
+    }
+    .rc-beats__btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .rc-beats__btn {
+      padding: 14px 34px;
+      font-size: 12.5px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.28s;
+      font-family: var(--rc-font-main);
+    }
+    .rc-beats__btn--primary {
+      background: var(--rc-red);
+      color: #fff;
+      border: none;
+      text-decoration: none;
+    }
+    .rc-beats__btn--primary:hover {
+      background: #ff1c2a;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(229,9,20,0.5);
+    }
+    .rc-beats__btn--outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.38);
+      text-decoration: none;
+    }
+    .rc-beats__btn--outline:hover {
+      border-color: var(--rc-red);
+      color: var(--rc-red);
+      transform: translateY(-3px);
+    }
+  
+      /* =====================================================
+       LIVE MUSIC
+    ===================================================== */
+    .rc-platforms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 20px 64px;
+    }
+    .rc-platform {
+      flex: 0 0 158px;
+      padding: 26px 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--rc-border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.28s;
+    }
+    .rc-platform:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: var(--rc-red);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(229,9,20,0.2);
+    }
+    .rc-platform__icon { font-size: 38px; }
+    .rc-platform__name { font-size: 11.5px; letter-spacing: 1px; color: var(--rc-muted); font-weight: 500; }
+
+    /* =====================================================
+       CONTACT / APPLY
+    ===================================================== */
+    #rc-contact {
+      padding: 84px 64px;
+      border-top: 1px solid var(--rc-border);
+    }
+    .rc-contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      max-width: 1140px;
+    }
+    .rc-contact__left-title {
+      font-family: var(--rc-font-hero);
+      font-size: 38px;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .rc-contact__left-sub {
+      font-size: 12.5px;
+      color: var(--rc-muted);
+      line-height: 1.8;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    /* Agent Card */
+    .rc-agent {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+    }
+    .rc-agent__top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .rc-agent__avatar {
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: var(--rc-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--rc-font-hero);
+      font-size: 22px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(229,9,20,0.4);
+    }
+    .rc-agent__name { font-size: 14px; font-weight: 600; }
+    .rc-agent__role { font-size: 11px; color: var(--rc-muted); margin-top: 2px; }
+    .rc-agent__status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: #4ade80;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .rc-agent__dot {
+      width: 8px; height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: statusBlink 2.2s ease infinite;
+    }
+    @keyframes statusBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .rc-agent__msg {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 8px;
+      border-left: 2px solid var(--rc-red);
+      font-weight: 300;
+    }
+
+    /* Contact Form */
+    .rc-form { display: flex; flex-direction: column; gap: 14px; }
+    .rc-form input,
+    .rc-form select,
+    .rc-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      color: #fff;
+      font-size: 13px;
+      font-family: var(--rc-font-main);
+      outline: none;
+      transition: border-color 0.22s;
+    }
+    .rc-form input:focus,
+    .rc-form select:focus,
+    .rc-form textarea:focus { border-color: var(--rc-red); }
+    .rc-form input::placeholder,
+    .rc-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .rc-form select { color: rgba(255,255,255,0.7); cursor: pointer; }
+    .rc-form select option { background: #1a1a1a; color: #fff; }
+    .rc-form textarea { resize: vertical; min-height: 130px; }
+    .rc-form__submit {
+      padding: 15px;
+      background: var(--rc-red);
+      border: none;
+      color: #fff;
+      font-size: 12.5px;
+      letter-spacing: 2.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.28s;
+      font-family: var(--rc-font-main);
+    }
+    .rc-form__submit:hover {
+      background: #ff1c2a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(229,9,20,0.4);
+    }
+    .rc-form__submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    #rc-footer {
+      padding: 64px;
+      background: var(--rc-dark);
+      border-top: 1px solid var(--rc-border);
+    }
+    .rc-footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 44px;
+      margin-bottom: 44px;
+    }
+    .rc-footer__logo {
+      font-family: var(--rc-font-hero);
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .rc-footer__logo .r { color: var(--rc-red); }
+    .rc-footer__logo .c { color: #fff; }
+    .rc-footer__tagline { font-size: 11.5px; color: rgba(255,255,255,0.3); letter-spacing: 1px; }
+    .rc-footer__col h5 {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--rc-red);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+    .rc-footer__col p,
+    .rc-footer__col a {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.45);
+      display: block;
+      margin-bottom: 9px;
+      transition: color 0.2s;
+      font-weight: 300;
+    }
+    .rc-footer__col a:hover { color: #fff; }
+    .rc-footer__bottom {
+      border-top: 1px solid var(--rc-border);
+      padding-top: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .rc-footer__bottom p { font-size: 11px; color: rgba(255,255,255,0.25); letter-spacing: 0.5px; }
+
+    /* =====================================================
+       PROFILE MODAL
+    ===================================================== */
+    #rc-profile-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 89000;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding: 78px 44px 0;
+    }
+    #rc-profile-modal.open { display: flex; }
+    .rc-profile__inner {
+      background: rgba(18,18,18,0.98);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 32px;
+      width: 300px;
+      backdrop-filter: blur(20px);
+    }
+    .rc-profile__title {
+      font-family: var(--rc-font-hero);
+      font-size: 26px;
+      margin-bottom: 22px;
+      letter-spacing: 1px;
+    }
+    .rc-profile__inner input {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      color: #fff;
+      font-size: 13px;
+      font-family: var(--rc-font-main);
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .rc-profile__inner input:focus { border-color: var(--rc-red); }
+    .rc-profile__btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--rc-red);
+      border: none;
+      color: #fff;
+      border-radius: 4px;
+      font-size: 12.5px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--rc-font-main);
+    }
+  
+  
+    /* =====================================================
+       FLOATING CHAT FAB
+    ===================================================== */
+    #rc-fab {
+      position: fixed;
+      bottom: 88px;
+      right: 22px;
+      z-index: 8000;
+    }
+    .rc-fab__btn {
+      width: 54px; height: 54px;
+      background: var(--rc-red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 22px;
+      box-shadow: 0 4px 20px rgba(229,9,20,0.6);
+      border: none;
+      animation: fabGlow 3s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+    .rc-fab__btn:hover { transform: scale(1.1); }
+    @keyframes fabGlow {
+      0%, 100% { box-shadow: 0 4px 20px rgba(229,9,20,0.6); }
+      50% { box-shadow: 0 4px 32px rgba(229,9,20,0.95), 0 0 0 8px rgba(229,9,20,0.1); }
+    }
+
+    /* =====================================================
+       MOBILE BOTTOM NAV
+    ===================================================== */
+    #rc-mob-nav {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 8900;
+      background: rgba(0,0,0,0.96);
+      border-top: 1px solid var(--rc-border);
+      padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+      justify-content: space-around;
+      align-items: center;
+      backdrop-filter: blur(14px);
+    }
+    .rc-mob__btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      font-size: 20px;
+      padding: 4px 18px;
+    }
+    .rc-mob__btn span {
+      font-size: 9px;
+      letter-spacing: 0.5px;
+      font-family: var(--rc-font-main);
+      font-weight: 500;
+    }
+    .rc-mob__logo {
+      font-family: var(--rc-font-hero);
+      font-size: 24px;
+      line-height: 1;
+    }
+    .rc-mob__logo .r { color: var(--rc-red); }
+    .rc-mob__logo .c { color: #fff; }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+    @media (max-width: 900px) {
+      .rc-contact__grid { grid-template-columns: 1fr; gap: 36px; }
+      .rc-footer__grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    @media (max-width: 768px) {
+      #rc-nav { padding: 12px 20px; }
+      #rc-catbar { top: 58px; padding: 8px 16px; }
+      .rc-hero__content { padding: 0 24px; }
+      .rc-section__head { padding: 0 20px; }
+      .rc-slider { padding: 12px 20px; }
+      .rc-vcard { flex: 0 0 260px; height: 148px; }
+      .rc-poster-row { flex-direction: column; padding: 0 20px; }
+      .rc-poster { height: 220px; }
+      .rc-subcats { padding: 0 20px; }
+      .rc-gfx-grid { padding: 0 20px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+      #rc-beats { padding: 60px 22px; }
+      .rc-platforms { padding: 20px 22px; }
+      #rc-contact { padding: 60px 22px; }
+      #rc-footer { padding: 44px 22px; }
+      .rc-footer__bottom { flex-direction: column; gap: 10px; text-align: center; }
+      #rc-mob-nav { display: flex; }
+      #rc-fab { bottom: 82px; }
+      .rc-arrow { height: 60px; width: 34px; }
+    }
+
+    @media (max-width: 480px) {
+      .rc-beats__btns { flex-direction: column; }
+      .rc-platform { flex: 0 0 calc(50% - 7px); }
+      .rc-gallery__grid { grid-template-columns: repeat(2, 1fr); padding: 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <!-- ===================================================
+       SPLASH SCREEN
+  =================================================== -->
+  <div id="rc-splash">
+    <div class="rc-splash__particles" id="rc-particles"></div>
+    <div class="rc-splash__logo">
+      <span class="rc-splash__r">R</span>
+      <span class="rc-splash__c">C</span>
+    </div>
+    <p class="rc-splash__label">Reinblacks Creativz</p>
+    <div class="rc-splash__bar"></div>
+  </div>
+
+  <!-- ===================================================
+       NAVIGATION
+  =================================================== -->
+  <nav id="rc-nav">
+    <div class="rc-nav__logo" onclick="rcScrollTop()">
+      <div class="rc-nav__logo-mark"><span class="r">R</span><span class="c">C</span></div>
+      <div class="rc-nav__logo-sub">HOME</div>
+    </div>
+
+    <div class="rc-nav__center">
+      <div class="rc-search" id="rc-search-wrap">
+        <button class="rc-search__btn" onclick="rcToggleSearch()" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <input type="text" id="rc-search-input" placeholder="Search services, videos, beats…" oninput="rcSearch(this.value)" autocomplete="off">
+        <div class="rc-search__dropdown" id="rc-search-dd"></div>
+      </div>
+    </div>
+
+    <div class="rc-nav__right">
+      <button class="rc-nav__icon" onclick="rcNotify()" title="Notifications">🔔</button>
+      <button class="rc-nav__icon" onclick="rcToggleProfile()" title="Profile">👤</button>
+    </div>
+  </nav>
+
+  <!-- ===================================================
+       CATEGORY BAR
+  =================================================== -->
+  <div id="rc-catbar">
+    <button class="rc-cat" onclick="rcScrollTo('rc-vid-section')">AI Video Music Visualizers</button>
+    <button class="rc-cat" onclick="rcScrollTo('rc-ads-section')">AI Ads Videos</button>
+    <button class="rc-cat" onclick="rcScrollTo('rc-photos-section')">AI Photos &amp; Cloning</button>
+    <button class="rc-cat" onclick="rcScrollTo('rc-gfx-section')">Graphics Design</button>
+    <button class="rc-cat" onclick="rcScrollTo('rc-beats')">Buy Reinblacks Beats</button>
+  </div>
+
+  <!-- ===================================================
+       HERO
+  =================================================== -->
+  <section id="rc-hero">
+    <div class="rc-hero__video-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/HMvHTSN_ooE?autoplay=1&mute=1&loop=1&playlist=HMvHTSN_ooE&controls=0&disablekb=1&modestbranding=1&playsinline=1&rel=0&showinfo=0&iv_load_policy=3"
+        allow="autoplay; encrypted-media"
+        allowfullscreen
+        title="Hero background">
+      </iframe>
+    </div>
+    <div class="rc-hero__overlay"></div>
+    <div class="rc-hero__content">
+      <div class="rc-hero__badge">REINBLACKS CREATIVZ</div>
+      <h1 class="rc-hero__h1">Pro Editing | 4K HD Quality | Realistic</h1>
+      <p class="rc-hero__h2">Reinblacks Creativz Service</p>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SECTION 1 — AI VIDEO MUSIC VISUALIZERS
+  =================================================== -->
+  <section id="rc-vid-section" class="rc-section">
+    <div class="rc-section__head">
+      <h2 class="rc-section__title">AI Video Music Visualizers</h2>
+      <p class="rc-section__copy">We create professional cinematic visuals with ultra-realistic RAW storytelling. Our work emphasizes natural camera looks, exact identity consistency from frame to frame, and true-to-life human movement — never artificial.</p>
+    </div>
+    <div class="rc-slider-wrap">
+      <button class="rc-arrow rc-arrow--left" onclick="rcSlide('rc-slider-1',-340)">&#8249;</button>
+      <div class="rc-slider" id="rc-slider-1">
+        <div class="rc-vcard" onclick="rcPlay('Pi05jb9xXtU','AI Video Music Visualizer 1')">
+          <img src="https://img.youtube.com/vi/Pi05jb9xXtU/maxresdefault.jpg" alt="Visualizer 1" loading="lazy">
+          <div class="rc-vcard__overlay"><div class="rc-vcard__play">&#9654;</div></div>
+        </div>
+        <div class="rc-vcard" onclick="rcPlay('fLsiRfpwbz8','AI Video Music Visualizer 2')">
+          <img src="https://img.youtube.com/vi/fLsiRfpwbz8/maxresdefault.jpg" alt="Visualizer 2" loading="lazy">
+          <div class="rc-vcard__overlay"><div class="rc-vcard__play">&#9654;</div></div>
+        </div>
+        <div class="rc-vcard" onclick="rcPlay('YpjmFiI_6Ms','AI Video Music Visualizer 3')">
+          <img src="https://img.youtube.com/vi/YpjmFiI_6Ms/maxresdefault.jpg" alt="Visualizer 3" loading="lazy">
+          <div class="rc-vcard__overlay"><div class="rc-vcard__play">&#9654;</div></div>
+        </div>
+        <div class="rc-vcard" onclick="rcPlay('0lMemK0xYXs','AI Video Music Visualizer 4')">
+          <img src="https://img.youtube.com/vi/0lMemK0xYXs/maxresdefault.jpg" alt="Visualizer 4" loading="lazy">
+          <div class="rc-vcard__overlay"><div class="rc-vcard__play">&#9654;</div></div>
+        </div>
+      </div>
+      <button class="rc-arrow rc-arrow--right" onclick="rcSlide('rc-slider-1',340)">&#8250;</button>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SECTION 2 — AI ADS VIDEOS
+  =================================================== -->
+  <section id="rc-ads-section" class="rc-section">
+    <div class="rc-section__head">
+      <h2 class="rc-section__title">AI Ads Videos</h2>
+      <p class="rc-section__copy">High-converting cinematic advertising campaigns for brands, Meta Ads, Google Ads, and promotional content designed to increase engagement and sales.</p>
+    </div>
+    <div class="rc-slider-wrap">
+      <button class="rc-arrow rc-arrow--left" onclick="rcSlide('rc-slider-2',-340)">&#8249;</button>
+      <div class="rc-slider" id="rc-slider-2">
+        <div class="rc-vcard" onclick="rcPlay('zIUotjon9PI','AI Ads Video 1')">
+          <img src="https://img.youtube.com/vi/zIUotjon9PI/maxresdefault.jpg" alt="Ad 1" loading="lazy">
+          <div class="rc-vcard__overlay"><div class="rc-vcard__play">&#9654;</div></div>
+        </div>
+        <div class="rc-vcard" onclick="rcPlay('s6cpSzRMfw8','AI Ads Video 2')">
+          <img src="https://img.youtube.com/vi/s6cpSzRMfw8/maxresdefault.jpg" alt="Ad 2" loading="lazy">
+          <div class="rc-vcard__overlay"><div class="rc-vcard__play">&#9654;</div></div>
+        </div>
+        <div class="rc-vcard" onclick="rcPlay('XxHxFwlWGD8','AI Ads Video 3')">
+          <img src="https://img.youtube.com/vi/XxHxFwlWGD8/maxresdefault.jpg" alt="Ad 3" loading="lazy">
+          <div class="rc-vcard__overlay"><div class="rc-vcard__play">&#9654;</div></div>
+        </div>
+        <div class="rc-vcard" onclick="rcPlay('TnKSGkY5Hds','AI Ads Video 4')">
+          <img src="https://img.youtube.com/vi/TnKSGkY5Hds/maxresdefault.jpg" alt="Ad 4" loading="lazy">
+          <div class="rc-vcard__overlay"><div class="rc-vcard__play">&#9654;</div></div>
+        </div>
+      </div>
+      <button class="rc-arrow rc-arrow--right" onclick="rcSlide('rc-slider-2',340)">&#8250;</button>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SECTION 3 — AI PHOTOS & CLONING
+  =================================================== -->
+  <section id="rc-photos-section" class="rc-section">
+    <div class="rc-section__head">
+      <h2 class="rc-section__title">AI Photos &amp; Cloning</h2>
+      <p class="rc-section__copy">Ultra-realistic AI photo editing and cloning enforcing strict photorealism. We guarantee natural skin texture, anatomically accurate details, realistic lighting, and exact frame-to-frame identity locks.</p>
+    </div>
+    <div class="rc-poster-row">
+      <div class="rc-poster" onclick="rcOpenGallery('cloning')">
+        <img src="https://res.cloudinary.com/datfuxotx/image/upload/v1778666613/InCollage_20260513_121924997_tp86ie.jpg" alt="Photo Cloning" loading="lazy">
+        <div class="rc-poster__mask">
+          <h3 class="rc-poster__name">Photo Cloning</h3>
+          <button class="rc-poster__cta">VIEW GALLERY</button>
+        </div>
+      </div>
+      <div class="rc-poster" onclick="rcOpenGallery('editing')">
+        <img src="https://res.cloudinary.com/datfuxotx/image/upload/v1778666587/InCollage_20260513_124952807_prs7y9.jpg" alt="AI Photo Editing" loading="lazy">
+        <div class="rc-poster__mask">
+          <h3 class="rc-poster__name">AI Photo Editing</h3>
+          <button class="rc-poster__cta">VIEW GALLERY</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ===================================================
+       SECTION 4 — GRAPHICS DESIGN
+  =================================================== -->
+  <section id="rc-gfx-section" class="rc-section">
+    <div class="rc-section__head">
+      <h2 class="rc-section__title">Graphics Design</h2>
+      <p class="rc-section__copy">Professional brand identity, poster design, and logo creation for businesses and creators.</p>
+    </div>
+    <div class="rc-subcats">
+      <button class="rc-subcat active" onclick="rcShowGfx('logos',this)">Logos</button>
+      <button class="rc-subcat" onclick="rcShowGfx('posters',this)">Posters</button>
+      <button class="rc-subcat" onclick="rcShowGfx('branding',this)">Branding</button>
+    </div>
+    <div class="rc-gfx-grid" id="rc-gfx-grid"></div>
+  </section>
+
+  <!-- ===================================================
+       SECTION 5 — REINBLACKS BEATS
+  =================================================== -->
+  <section id="rc-beats" class="rc-section">
+    <div class="rc-beats__inner">
+      <h2 class="rc-beats__title">Reinblacks Beats</h2>
+      <p class="rc-beats__copy">We sell professional legitimate beats with fully licensed production and no copyright issues. Since 2025, Reinblacks Creativz has delivered high-quality sound production and cinematic audio engineering trusted by artists and creators. Our music is available on all major streaming platforms worldwide. Find your perfect beat and we are ready to work with you.</p>
+      <div class="rc-beats__btns">
+        <a href="https://www.beatstars.com/officialreinblacks" target="_blank" rel="noopener" class="rc-beats__btn rc-beats__btn--primary">🎵 Explore on BeatStars</a>
+        <a href="https://payhip.com/Reinblacksonthebeat" target="_blank" rel="noopener" class="rc-beats__btn rc-beats__btn--outline">🛒 Buy on Payhip</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SECTION 6 — LIVE MUSIC
+  =================================================== -->
+  <section id="rc-live-section" class="rc-section">
+    <div class="rc-section__head">
+      <h2 class="rc-section__title">Stream Our Music</h2>
+      <p class="rc-section__copy">Find Reinblacks Creativz music on all major streaming platforms worldwide.</p>
+    </div>
+    <div class="rc-platforms">
+      <a href="https://open.spotify.com" target="_blank" rel="noopener" class="rc-platform">
+        <div class="rc-platform__icon">🎵</div>
+        <div class="rc-platform__name">Spotify</div>
+      </a>
+      <a href="https://boomplay.com" target="_blank" rel="noopener" class="rc-platform">
+        <div class="rc-platform__icon">🎶</div>
+        <div class="rc-platform__name">Boomplay</div>
+      </a>
+      <a href="https://music.apple.com" target="_blank" rel="noopener" class="rc-platform">
+        <div class="rc-platform__icon">🍎</div>
+        <div class="rc-platform__name">Apple Music</div>
+      </a>
+      <a href="https://music.amazon.com" target="_blank" rel="noopener" class="rc-platform">
+        <div class="rc-platform__icon">📦</div>
+        <div class="rc-platform__name">Amazon Music</div>
+      </a>
+      <a href="https://bandcamp.com" target="_blank" rel="noopener" class="rc-platform">
+        <div class="rc-platform__icon">🎸</div>
+        <div class="rc-platform__name">Bandcamp</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       CONTACT / APPLY SECTION
+  =================================================== -->
+  <section id="rc-contact" class="rc-section">
+    <div class="rc-contact__grid">
+
+      <!-- Left: Agent Card -->
+      <div class="rc-contact__left">
+        <h2 class="rc-contact__left-title">Apply Now</h2>
+        <p class="rc-contact__left-sub">Ready to work together? Fill in the form and we'll get back to you within 24 hours.</p>
+        <div class="rc-agent">
+          <div class="rc-agent__top">
+            <div class="rc-agent__avatar">RC</div>
+            <div>
+              <div class="rc-agent__name">Reinblacks Creativz</div>
+              <div class="rc-agent__role">Creative Director &amp; Producer</div>
+            </div>
+          </div>
+          <div class="rc-agent__status">
+            <div class="rc-agent__dot"></div>
+            Online — Available for new projects
+          </div>
+          <div class="rc-agent__msg">
+            "Hey! 👋 I'm here to help you create something amazing. Whether it's AI videos, photo editing, graphic design, or beats — let's talk about your vision. Fill out the form and I'll be in touch within 24 hours!"
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="rc-contact__right">
+        <form id="contact-form" class="rc-form">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <select name="service" required>
+            <option value="" disabled selected>Select a Service</option>
+            <option value="AI Photo Cloning">AI Photo Cloning</option>
+            <option value="AI Graphics Design">AI Graphics Design</option>
+            <option value="AI Ads">AI Ads Maker</option>
+            <option value="Beat Purchase">Beat Purchase</option>
+          </select>
+          <textarea name="message" placeholder="Describe your project" required></textarea>
+          <button type="submit" class="rc-form__submit">APPLY NOW</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================
+       FOOTER
+  =================================================== -->
+  <footer id="rc-footer">
+    <div class="rc-footer__grid">
+      <div>
+        <div class="rc-footer__logo"><span class="r">R</span><span class="c">C</span></div>
+        <div class="rc-footer__tagline">Sponsored by Reinblacks Creativz Since 2025</div>
+      </div>
+      <div class="rc-footer__col">
+        <h5>Contact</h5>
+        <a href="mailto:officialreinblacks@gmail.com">officialreinblacks@gmail.com</a>
+        <a href="https://wa.me/254794299237" target="_blank" rel="noopener">WhatsApp: +254 794 299237</a>
+        <a href="tel:0711691608">Tel: 0711691608</a>
+        <a href="https://www.upwork.com" target="_blank" rel="noopener">🔗 Upwork Profile</a>
+      </div>
+      <div class="rc-footer__col">
+        <h5>Location</h5>
+        <p>Nairobi, Kenya</p>
+        <p>Available Worldwide</p>
+      </div>
+    </div>
+    <div class="rc-footer__bottom">
+      <p>© 2025 Reinblacks Creativz. All rights reserved.</p>
+      <p>Built with 🔴 in Nairobi</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================
+       MOBILE BOTTOM NAV
+  =================================================== -->
+  <nav id="rc-mob-nav">
+    <button class="rc-mob__btn" onclick="rcToggleSearch()">🔍<span>Search</span></button>
+    <div class="rc-mob__logo" onclick="rcScrollTop()"><span class="r">R</span><span class="c">C</span></div>
+    <button class="rc-mob__btn" onclick="rcToggleProfile()">👤<span>Profile</span></button>
+  </nav>
+  
+
+  <!-- ===================================================
+       VIDEO PLAYER MODAL (fullscreen)
+  =================================================== -->
+  <div id="rc-player-modal">
+    <div class="rc-player__bar">
+      <div class="rc-player__title" id="rc-player-title"></div>
+      <button class="rc-player__close" onclick="rcClosePlayer()">✕</button>
+    </div>
+    <iframe id="rc-player-frame" src="" allow="autoplay; encrypted-media" allowfullscreen title="Video Player"></iframe>
+  </div>
+
+  <!-- ===================================================
+       GALLERY MODAL
+  =================================================== -->
+  <div id="rc-gallery-modal">
+    <div class="rc-gallery__bar">
+      <div class="rc-gallery__title" id="rc-gallery-title">Gallery</div>
+      <button class="rc-gallery__back" onclick="rcCloseGallery()">← Back</button>
+    </div>
+    <div class="rc-gallery__grid" id="rc-gallery-grid"></div>
+  </div>
+
+  <!-- ===================================================
+       FULLSCREEN IMAGE MODAL
+  =================================================== -->
+  <div id="rc-img-modal" onclick="rcCloseImg()">
+    <img id="rc-img-el" src="" alt="Fullscreen preview">
+    <button class="rc-img-modal__close" onclick="rcCloseImg()">✕</button>
+  </div>
+
+  <!-- ===================================================
+       PROFILE MODAL
+  =================================================== -->
+  <div id="rc-profile-modal" onclick="rcProfileBackdrop(event)">
+    <div class="rc-profile__inner">
+      <h3 class="rc-profile__title">Sign In</h3>
+      <input type="text" placeholder="Username or Email" autocomplete="username">
+      <input type="password" placeholder="Password" autocomplete="current-password">
+      <button class="rc-profile__btn">CONTINUE</button>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       FLOATING CHAT FAB
+  =================================================== -->
+  <div id="rc-fab">
+    <button class="rc-fab__btn" onclick="rcScrollTo('rc-contact')" title="Apply Now / Chat">💬</button>
+  </div>
+
+  <!-- ===================================================
+       TIDIO CHAT WIDGET
+  =================================================== -->
+  <script src="//code.tidio.co/dmu9qvhzljut4stjuyoiwxqfjptj1nbj.js" async></script>
+
+  <!-- ===================================================
+       EMAILJS
+  =================================================== -->
+  <script>
+    emailjs.init("xw4PXGpbb_tEf_ilH");
+
+    document.getElementById("contact-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      var btn = this.querySelector('.rc-form__submit');
+      btn.textContent = 'SENDING…';
+      btn.disabled = true;
+
+      emailjs.sendForm("service_3x6pyyq", "template_hddk7oj", this)
+        .then(function() {
+          btn.textContent = '✓ SENT!';
+          btn.style.background = '#16a34a';
+          document.getElementById("contact-form").reset();
+          setTimeout(function() {
+            btn.textContent = 'APPLY NOW';
+            btn.style.background = '';
+            btn.disabled = false;
+          }, 3500);
+        }, function(err) {
+          btn.textContent = 'APPLY NOW';
+          btn.disabled = false;
+          console.error('EmailJS error:', err);
+          alert("Something went wrong. Please try again or reach out via WhatsApp.");
+        });
+    });
+  </script>
+
+  <!-- ===================================================
+       MAIN JAVASCRIPT
+  =================================================== -->
+  <script>
+  (function() {
+    'use strict';
+
+    /* ---- SPLASH ---- */
+    var particles = document.getElementById('rc-particles');
+    for (var i = 0; i < 22; i++) {
+      var p = document.createElement('div');
+      p.className = 'rc-splash__particle';
+      var sz = (Math.random() * 5 + 1.5).toFixed(1) + 'px';
+      p.style.cssText = [
+        'left:' + (Math.random() * 100) + 'vw',
+        'width:' + sz, 'height:' + sz,
+        'animation-duration:' + (Math.random() * 4 + 2.5).toFixed(1) + 's',
+        'animation-delay:' + (Math.random() * 2).toFixed(1) + 's'
+      ].join(';');
+      particles.appendChild(p);
+    }
+    setTimeout(function() {
+      var splash = document.getElementById('rc-splash');
+      splash.classList.add('rc-splash--out');
+      setTimeout(function() { splash.style.display = 'none'; }, 600);
+    }, 800);
+
+    /* ---- NAV SCROLL ---- */
+    window.addEventListener('scroll', function() {
+      document.getElementById('rc-nav').classList.toggle('rc-nav--scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ---- SCROLL HELPERS ---- */
+    window.rcScrollTop = function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.rcScrollTo = function(id) {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    /* ---- SEARCH ---- */
+    var searchItems = [
+      { text: 'AI Video Music Visualizers', target: 'rc-vid-section' },
+      { text: 'AI Ads Videos',              target: 'rc-ads-section' },
+      { text: 'AI Photos & Cloning',        target: 'rc-photos-section' },
+      { text: 'Photo Cloning',              target: 'rc-photos-section' },
+      { text: 'AI Photo Editing',           target: 'rc-photos-section' },
+      { text: 'Graphics Design',            target: 'rc-gfx-section' },
+      { text: 'Logo Design',                target: 'rc-gfx-section' },
+      { text: 'Poster Design',              target: 'rc-gfx-section' },
+      { text: 'Branding',                   target: 'rc-gfx-section' },
+      { text: 'Reinblacks Beats',           target: 'rc-beats' },
+      { text: 'Beat Purchase',              target: 'rc-beats' },
+      { text: 'Live Music / Streaming',     target: 'rc-live-section' },
+      { text: 'Spotify',                    target: 'rc-live-section' },
+      { text: 'BeatStars',                  target: 'rc-beats' },
+      { text: 'Apply Now / Contact',        target: 'rc-contact' },
+    ];
+
+    window.rcToggleSearch = function() {
+      var inp = document.getElementById('rc-search-input');
+      inp.classList.toggle('open');
+      if (inp.classList.contains('open')) { inp.focus(); }
+      else { inp.value = ''; document.getElementById('rc-search-dd').classList.remove('open'); }
+    };
+
+    window.rcSearch = function(val) {
+      var dd = document.getElementById('rc-search-dd');
+      if (!val.trim()) { dd.classList.remove('open'); return; }
+      var q = val.toLowerCase();
+      var hits = searchItems.filter(function(d) { return d.text.toLowerCase().includes(q); });
+      if (!hits.length) { dd.classList.remove('open'); return; }
+      dd.innerHTML = hits.map(function(h) {
+        var hi = h.text.replace(new RegExp('(' + val.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi'), '<em>$1</em>');
+        return '<div class="rc-search__result" onclick="rcScrollTo(\'' + h.target + '\');rcToggleSearch()">' + hi + '</div>';
+      }).join('');
+      dd.classList.add('open');
+    };
+
+    /* ---- NOTIFICATIONS ---- */
+    window.rcNotify = function() {
+      if (!('Notification' in window)) { alert('Notifications not supported in this browser.'); return; }
+      Notification.requestPermission().then(function(p) {
+        if (p === 'granted') {
+          new Notification('Reinblacks Creativz', { body: 'Thanks! Stay tuned for new content & beats. 🎬🔴' });
+        }
+      });
+    };
+
+    /* ---- PROFILE MODAL ---- */
+    window.rcToggleProfile = function() {
+      document.getElementById('rc-profile-modal').classList.toggle('open');
+    };
+    window.rcProfileBackdrop = function(e) {
+      if (e.target === document.getElementById('rc-profile-modal')) rcToggleProfile();
+    };
+
+    /* ---- VIDEO PLAYER ---- */
+    window.rcPlay = function(id, title) {
+      document.getElementById('rc-player-title').textContent = title || '';
+      document.getElementById('rc-player-frame').src =
+        'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&controls=1';
+      document.getElementById('rc-player-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+    window.rcClosePlayer = function() {
+      document.getElementById('rc-player-modal').classList.remove('open');
+      document.getElementById('rc-player-frame').src = '';
+      document.body.style.overflow = '';
+    };
+
+    /* ---- SLIDERS ---- */
+    window.rcSlide = function(id, delta) {
+      var el = document.getElementById(id);
+      if (el) el.scrollBy({ left: delta, behavior: 'smooth' });
+    };
+
+    /* ---- GALLERY DATA ---- */
+    var galleries = {
+      cloning: {
+        title: 'Photo Cloning',
+        imgs: [
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666613/InCollage_20260513_121924997_tp86ie.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666611/InCollage_20260513_125608805_wiv4cr.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666655/InCollage_20260513_124510812_nlzdfz.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666681/InCollage_20260513_122923395_tabaye.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666597/InCollage_20260513_124134450_sq64j9.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666603/InCollage_20260513_123901457_pjncvz.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666607/InCollage_20260513_122756844_w7xzeg.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666593/InCollage_20260513_124826854_mr1uqt.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666608/InCollage_20260513_122415667_dhvmfc.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666590/InCollage_20260513_124719161_ksw2kt.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666597/InCollage_20260513_124255345_ah7oej.jpg'
+        ]
+      },
+      editing: {
+        title: 'AI Photo Editing',
+        imgs: [
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666590/InCollage_20260513_124719161_ksw2kt.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666587/InCollage_20260513_124952807_prs7y9.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666586/InCollage_20260513_125310559_d2ncgy.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666584/InCollage_20260513_125034406_tnoth1.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666593/InCollage_20260513_124609559_vj0ns8.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666593/InCollage_20260513_124826854_mr1uqt.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666591/InCollage_20260513_125512053_vkoytx.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666615/InCollage_20260513_121220404_topjuo.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666604/InCollage_20260513_125742367_qq6jve.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666603/InCollage_20260513_123322422_k064go.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666601/InCollage_20260513_125222266_ps9ns0.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666672/InCollage_20260513_123021610_yegew8.jpg',
+          'https://res.cloudinary.com/datfuxotx/image/upload/v1778666631/InCollage_20260513_122126172_fswgee.jpg'
+        ]
+      }
+    };
+
+    window.rcOpenGallery = function(type) {
+      var d = galleries[type];
+      document.getElementById('rc-gallery-title').textContent = d.title;
+      document.getElementById('rc-gallery-grid').innerHTML = d.imgs.map(function(src) {
+        return '<div class="rc-gallery__item" onclick="rcOpenImg(\'' + src + '\')">' +
+               '<img src="' + src + '" alt="Gallery" loading="lazy"></div>';
+      }).join('');
+      document.getElementById('rc-gallery-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+    window.rcCloseGallery = function() {
+      document.getElementById('rc-gallery-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    };
+
+    /* ---- FULLSCREEN IMAGE ---- */
+    window.rcOpenImg = function(src) {
+      document.getElementById('rc-img-el').src = src;
+      document.getElementById('rc-img-modal').classList.add('open');
+    };
+    window.rcCloseImg = function() {
+      document.getElementById('rc-img-modal').classList.remove('open');
+    };
+      
+      
+    /* ---- GRAPHICS ---- */
+    var gfxData = {
+      logos: [
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778656537/1778654790796_e6wgiy.jpg',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778656537/1778655130025_neq7gu.jpg',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778656537/1778654866874_yf3hme.jpg',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778656538/1778655941235_fhbadb.jpg',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778656538/1778655309934_q5h3sl.jpg',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778656538/1778656043132_r0msy1.jpg',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778656539/1778656150166_bxbrz5.jpg'
+      ],
+      posters: [
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778687890/3e207a10-4ebc-11f1-8671-0d0c60b1ec57_hosa8u.png',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778687901/02f54ce0-4edf-11f1-b7e2-7d1a1e38f683_wkdbjm.png',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778687899/17287670-4ede-11f1-b7e2-7d1a1e38f683_zljfse.png',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778687882/2fe4b4f0-4eb9-11f1-8671-0d0c60b1ec57_vpssgx.png'
+      ],
+      branding: [
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778688667/1778656761326_dlquo0.jpg',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778688668/1778657276427_iurlnd.jpg',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778688667/1778657145970_cvp8wc.jpg',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778688667/1778657206860_h45vo6.jpg',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778688666/1778656906608_m4jt6n.jpg',
+        'https://res.cloudinary.com/datfuxotx/image/upload/v1778688666/1778656989394_ddflck.jpg'
+      ]
+    };
+
+    window.rcShowGfx = function(type, btn) {
+      document.querySelectorAll('.rc-subcat').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var grid = document.getElementById('rc-gfx-grid');
+      grid.style.opacity = '0';
+      grid.style.transform = 'translateY(10px)';
+      setTimeout(function() {
+        grid.innerHTML = gfxData[type].map(function(src) {
+          return '<div class="rc-gfx-item" onclick="rcOpenImg(\'' + src + '\')">' +
+                 '<img src="' + src + '" alt="' + type + '" loading="lazy"></div>';
+        }).join('');
+        grid.style.transition = 'opacity 0.35s, transform 0.35s';
+        grid.style.opacity = '1';
+        grid.style.transform = 'translateY(0)';
+      }, 180);
+    };
+
+    /* Init logos tab */
+    rcShowGfx('logos', document.querySelector('.rc-subcat'));
+
+    /* ---- ESCAPE KEY ---- */
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        rcClosePlayer();
+        rcCloseGallery();
+        rcCloseImg();
+        document.getElementById('rc-profile-modal').classList.remove('open');
+      }
+    });
+
+    /* ---- SCROLL REVEAL ---- */
+    var revealObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('rc-visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.rc-section').forEach(function(el) { revealObs.observe(el); });
+
+  })();
+  </script>
+
+</body>
+</html>
